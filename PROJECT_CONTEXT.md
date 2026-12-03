@@ -20,3 +20,10 @@ ea` 直接起動で動作、次回 prepare 時に世代化)
 
 ## 規約
 大きな修正完了時は GitHub リリース作成 (AGENTS.md 参照)
+
+## 2026-12-03 REA 7.0.0 更新記録
+- REA 6.7.0 → 7.0.0 更新完了 (tools=274, probe verified)。世代=7.0.0-20261203033333
+- REA 7.x は Node.js >=22.23.4/24.22.1/26.12.1+ を要求。システム Node を v24.14.0 → v24.23.0 へ zip 配布+昇格コピーで更新 (MSI は停滞・中断したため)
+- 中断 MSI が RemoveExistingProducts で nodejs ディレクトリを消去するインシデントあり → zip から再配置で復旧。MSI 登録は不整合のため将来の MSI 更新時は要クリーンインストール
+- 残置: node.exe.old-*/npm.old-* (node.exe.old は実行中プロセスが使用中、Devin 再起動後に削除可)
+- 環境メモ: git-bash で `#!/usr/bin/env bash` シバンのスクリプト (npm 等) が実行不可 (#!/bin/bash なら動作)。cmd/PowerShell からの npm は正常
