@@ -2,7 +2,7 @@
 ; ビルド: build.ps1 経由で ISCC 呼び出し。/D で版・payload を注入可能。
 
 #ifndef AppVersion
-  #define AppVersion "0.5.0"
+  #define AppVersion "0.5.1"
 #endif
 #ifndef VsixFile
   #define VsixFile "devin-tool-manager-" + AppVersion + ".vsix"
@@ -20,7 +20,7 @@ AppVersion={#AppVersion}
 AppVerName=Devin Tool Manager {#AppVersion}
 AppPublisher=DTM Project
 ; 拡張が dtm.exe をこの固定パスで探索するため変更不可にする
-DefaultDirName={localappdata}\Programs\Devin Next\DevinToolManager
+DefaultDirName={localappdata}\Programs\DevinToolManager
 DisableDirPage=yes
 UsePreviousAppDir=no
 DisableProgramGroupPage=yes

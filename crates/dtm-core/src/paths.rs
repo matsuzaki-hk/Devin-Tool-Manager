@@ -10,7 +10,12 @@ use std::path::{Component, Path, PathBuf};
 /// 1. `DTM_ROOT` 環境変数 / CLI `--root`
 /// 2. 実行ファイルの親ディレクトリに `dtm.root` マーカーがある場合はそこ
 ///    (インストール配置時にマーカーを同梱する)
-/// 3. `%LOCALAPPDATA%\Programs\Devin Next\DevinToolManager`
+/// 3. `%LOCALAPPDATA%\Programs\DevinToolManager`
+///
+/// 注意: 旧配置 `%LOCALAPPDATA%\Programs\Devin Next\DevinToolManager` は
+/// Devin 本体の Inno updater がインストール配下を置換するため、
+/// Devin 更新のたびに全消去される (2026-12-02 の 1.141.2 更新で実害発生)。
+/// Devin 本体の管理外であることが必須。
 #[derive(Debug, Clone)]
 pub struct Layout {
     pub root: PathBuf,
@@ -35,11 +40,7 @@ impl Layout {
         }
         let base = dirs::data_local_dir()
             .ok_or_else(|| Error::Config("LOCALAPPDATA を解決できません".into()))?;
-        Ok(Self::new(
-            base.join("Programs")
-                .join("Devin Next")
-                .join("DevinToolManager"),
-        ))
+        Ok(Self::new(base.join("Programs").join("DevinToolManager")))
     }
 
     pub fn new(root: PathBuf) -> Self {

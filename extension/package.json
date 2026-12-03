@@ -2,7 +2,7 @@
   "name": "devin-tool-manager",
   "displayName": "Devin Tool Manager",
   "description": "MCP サーバーと CLI ツールの更新管理 (dtm.exe の Webview UI)",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "publisher": "local",
   "engines": {
     "vscode": "^1.90.0"

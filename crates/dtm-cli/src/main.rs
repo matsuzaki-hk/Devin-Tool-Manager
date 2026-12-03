@@ -14,7 +14,7 @@ use std::path::PathBuf;
     about = "Devin Tool Manager: MCP/CLI ツールの更新管理"
 )]
 struct Cli {
-    /// DTM ルート (既定: DTM_ROOT env → exe隣接 dtm.root → %LOCALAPPDATA%\Programs\Devin Next\DevinToolManager)
+    /// DTM ルート (既定: DTM_ROOT env → exe隣接 dtm.root → %LOCALAPPDATA%\Programs\DevinToolManager)
     #[arg(long, global = true)]
     root: Option<PathBuf>,
     /// JSON 出力
@@ -1429,13 +1429,27 @@ fn print_simple(json: bool, msg: &str) -> Result<()> {
 
 // ---------- Devin 再起動ヘルパー ----------
 
-/// dtm.exe の配置から Devin Next の exe を推定 (DevinToolManager\dtm.exe の1階層上)
+/// Devin Next の exe を推定。
+/// DTM は Devin 管理外 (`%LOCALAPPDATA%\Programs\DevinToolManager`) に
+/// 配置するため、配置からの相対推定はできない。Devin 本体の既知の
+/// インストールパスを直接参照し、最後に旧来の相対推定へフォールバックする。
 fn default_devin_exe() -> Option<PathBuf> {
+    if let Some(base) = dirs::data_local_dir() {
+        let p = base
+            .join("Programs")
+            .join("Devin Next")
+            .join("Devin - Next.exe");
+        if p.exists() {
+            return Some(p);
+        }
+    }
+    // 旧配置 (Devin Next\DevinToolManager\dtm.exe) からの相対推定
     std::env::current_exe()
         .ok()?
         .parent()?
         .parent()
         .map(|d| d.join("Devin - Next.exe"))
+        .filter(|p| p.exists())
 }
 
 /// Devin 終了検知→再起動を担う切り離しヘルパーを起動。

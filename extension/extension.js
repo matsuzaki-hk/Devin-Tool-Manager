@@ -17,8 +17,10 @@ const VIEW_ID = "dtm.manager";
  * 1) 設定 dtm.path
  * 2) 設定 dtm.root + dtm.exe
  * 3) DTM_ROOT env + dtm.exe
- * 4) %LOCALAPPDATA%\Programs\Devin Next\DevinToolManager\dtm.exe
- * 5) PATH 上の dtm
+ * 4) %LOCALAPPDATA%\Programs\DevinToolManager\dtm.exe (正規配置)
+ * 5) %LOCALAPPDATA%\Programs\Devin Next\DevinToolManager\dtm.exe (旧配置の移行用。
+ *    Devin updater がインストール配下を置換するため旧配置は消去され得る)
+ * 6) PATH 上の dtm
  */
 function findDtm() {
   const cfg = vscode.workspace.getConfiguration("dtm");
@@ -26,6 +28,14 @@ function findDtm() {
   if (cfg.get("path")) cands.push(cfg.get("path"));
   if (cfg.get("root")) cands.push(path.join(cfg.get("root"), "dtm.exe"));
   if (process.env.DTM_ROOT) cands.push(path.join(process.env.DTM_ROOT, "dtm.exe"));
+  cands.push(
+    path.join(
+      process.env.LOCALAPPDATA || "",
+      "Programs",
+      "DevinToolManager",
+      "dtm.exe"
+    )
+  );
   cands.push(
     path.join(
       process.env.LOCALAPPDATA || "",
